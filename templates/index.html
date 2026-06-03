@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Eventos</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px auto; padding: 0 20px; max-width: 1200px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px 14px; border: 1px solid #ddd; text-align: left; }
+        th { background: #4a90e2; color: white; }
+        tr:nth-child(even) { background: #f9f9f9; }
+        
+        /* Estilos generales para botones y enlaces tipo botón */
+        .btn { 
+            padding: 8px 14px; 
+            border: none; 
+            border-radius: 4px;
+            cursor: pointer; 
+            text-decoration: none; 
+            font-size: 14px; 
+            display: inline-block;
+            text-align: center;
+            transition: background 0.2s ease;
+        }
+        
+        /* Colores de los botones */
+        .btn-primary { background: #4a90e2; color: white; }
+        .btn-primary:hover { background: #357abd; }
+        
+        .btn-warning { background: #f0ad4e; color: white; }
+        .btn-warning:hover { background: #ec971f; }
+        
+        .btn-danger { background: #e74c3c; color: white; }
+        .btn-danger:hover { background: #c0392b; }
+        
+        /* Encabezado */
+        .titulo { background-color: #2c3e50; text-align: center; color: white; padding: 15px; border-radius: 4px; }
+        
+        /* Contenedor del botón superior */
+        .contenedor-boton { margin-bottom: 15px; }
+
+        /* Contenedor inline para las acciones de la tabla */
+        .acciones-inline { display: flex; gap: 8px; align-items: center; }
+        .acciones-inline form { margin: 0; }
+    </style>
+</head>
+<body>
+    <h2 class="titulo">Panel de Control de Eventos</h2>
+    
+    <div class="contenedor-boton">
+        <a href="/crear" class="btn btn-primary">+ Nuevo Evento</a>
+    </div>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre del Evento</th>
+                <th>Fecha</th>
+                <th>Ubicación</th>
+                <th>Capacidad</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for e in eventos %}
+            <tr>
+                <td>{{ e.id }}</td>
+                <td>{{ e.nombre_evento }}</td>
+                <td>{{ e.fecha_evento }}</td>
+                <td>{{ e.ubicacion }}</td>
+                <td>{{ e.capacidad_asistentes }} </td>
+                <td>
+                    <div class="acciones-inline">
+                        <a href="/editar/{{ e.id }}" class="btn btn-warning">Editar</a>
+                        
+                        <form action="/eliminar/{{ e.id }}" method="POST" onsubmit="return confirm('¿Seguro que deseas eliminar este evento?');">
+                            <button type="submit" class="btn btn-danger">Eliminar</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+</body>
+</html>
